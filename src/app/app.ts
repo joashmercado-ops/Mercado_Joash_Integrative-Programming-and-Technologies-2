@@ -1,12 +1,28 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('loginpage');
+  isRegisterMode: boolean = false;
+  loginSuccess: boolean = false;
+  
+  credentials = { email: '', password: '' };
+
+  onLogin() {
+    if (this.credentials.email && this.credentials.password) {
+      this.loginSuccess = true;
+    }
+  }
+
+  toggleForm() {
+    this.isRegisterMode = !this.isRegisterMode;
+    this.loginSuccess = false;
+  }
 }
