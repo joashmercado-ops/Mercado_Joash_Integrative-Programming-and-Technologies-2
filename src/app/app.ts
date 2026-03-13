@@ -10,19 +10,47 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./app.css']
 })
 export class App {
+
+  // login/register toggle
   isRegisterMode: boolean = false;
-  loginSuccess: boolean = false;
-  
-  credentials = { email: '', password: '' };
+
+  // page view controller
+  view: 'login' | 'admin' | 'user' = 'login';
+
+  // form data
+  credentials = {
+    email: '',
+    password: ''
+  };
 
   onLogin() {
-    if (this.credentials.email && this.credentials.password) {
-      this.loginSuccess = true;
+
+    const { email, password } = this.credentials;
+
+    if (email === 'admin@gmail.com' && password === 'admin') {
+      this.view = 'admin';
+      return;
     }
+
+    if (email === 'user@gmail.com' && password === 'user') {
+      this.view = 'user';
+      return;
+    }
+
+    alert('Invalid login');
+  }
+
+  logout() {
+    this.view = 'login';
+    this.isRegisterMode = false;
+
+    // clear inputs
+    this.credentials.email = '';
+    this.credentials.password = '';
   }
 
   toggleForm() {
     this.isRegisterMode = !this.isRegisterMode;
-    this.loginSuccess = false;
   }
+
 }

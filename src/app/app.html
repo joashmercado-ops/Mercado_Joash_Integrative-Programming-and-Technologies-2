@@ -1,4 +1,7 @@
-<div class="form-card">
+<!-- LOGIN / REGISTER -->
+<div *ngIf="view === 'login'" class="form-card">
+
+  <!-- LOGIN -->
   <div *ngIf="!isRegisterMode">
     <h2>Welcome Back</h2>
     <p class="subtitle">Please enter your credentials to login.</p>
@@ -16,16 +19,14 @@
     <button (click)="onLogin()">Sign In</button>
 
     <p class="footer-text">
-      Don't have an account? 
+      Don't have an account?
       <span class="link" (click)="toggleForm()">Register now</span>
     </p>
-
-    <div *ngIf="loginSuccess" class="success">
-      Login successful! 
-    </div>
   </div>
 
+  <!-- REGISTER -->
   <div *ngIf="isRegisterMode">
+
     <h2>Create Account</h2>
     <p class="subtitle">Join us today to get started.</p>
 
@@ -47,8 +48,63 @@
     <button (click)="toggleForm()">Register</button>
 
     <p class="footer-text">
-      Already have an account? 
+      Already have an account?
       <span class="link" (click)="toggleForm()">Log in</span>
     </p>
+
   </div>
+
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+<div *ngIf="view === 'admin'" class="form-card">
+
+  <h2>Welcome Admin 👋</h2>
+  <p class="subtitle">Manage system users</p>
+
+  <table style="width:100%;color:white;margin-top:20px">
+
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+    </tr>
+
+    <tr>
+      <td>1</td>
+      <td>John Doe</td>
+      <td>john@email.com</td>
+    </tr>
+
+    <tr>
+      <td>2</td>
+      <td>Jane Smith</td>
+      <td>jane@email.com</td>
+    </tr>
+
+    <tr>
+      <td>3</td>
+      <td>Mark Lee</td>
+      <td>mark@email.com</td>
+    </tr>
+
+  </table>
+
+  <button style="margin-top:20px" (click)="logout()">Logout</button>
+
+</div>
+
+
+<!-- USER DASHBOARD -->
+<div *ngIf="view === 'user'" class="form-card">
+
+  <h2>Welcome User 👋</h2>
+
+  <p class="subtitle">
+    You are successfully logged in.
+  </p>
+
+  <button style="margin-top:20px" (click)="logout()">Logout</button>
+
 </div>
