@@ -1,44 +1,38 @@
 <div class="main-container">
   <div class="registration-card">
-    <h2>REGISTER</h2>
+    <h2>{{ isEditMode ? 'UPDATE USER' : 'REGISTER' }}</h2>
+
+    <!-- 🔍 SEARCH -->
+    <input 
+      type="text" 
+      [(ngModel)]="searchText" 
+      (input)="searchUser()" 
+      placeholder="Search user..." 
+    />
 
     <form [formGroup]="userForm" (ngSubmit)="registerUser()" novalidate>
 
-      <!-- Email -->
       <div class="input-field">
         <label>Email</label>
-        <input type="email" formControlName="email" placeholder="asd@gmail.com" />
-        <div class="error" *ngIf="email.invalid && (email.touched)">
-          <span *ngIf="email.errors?.['required']">Email is required</span>
-          <span *ngIf="email.errors?.['email']">Invalid email format</span>
+        <input type="email" formControlName="email" />
+        <div class="error" *ngIf="email.invalid && email.touched">
+          Email is invalid
         </div>
       </div>
 
-      <!-- Username -->
       <div class="input-field">
         <label>Username</label>
-        <input type="text" formControlName="name" placeholder="asd" />
-        <div class="error" *ngIf="name.invalid && (name.touched)">
-          <span *ngIf="name.errors?.['required']">Username is required</span>
-          <span *ngIf="name.errors?.['minlength']">
-            Username must be at least {{name.errors?.['minlength'].requiredLength}} characters
-          </span>
+        <input type="text" formControlName="name" />
+        <div class="error" *ngIf="name.invalid && name.touched">
+          Username is invalid
         </div>
       </div>
 
-      <!-- Password -->
       <div class="input-field">
         <label>Password</label>
-        <input type="password" formControlName="password" placeholder="........" />
-        <div class="error" *ngIf="password.invalid && (password.touched)">
-          <span *ngIf="password.errors?.['required']">Password is required</span>
-          <span *ngIf="password.errors?.['minlength']">
-            Password must be at least {{password.errors?.['minlength'].requiredLength}} characters
-          </span>
-        </div>
+        <input type="password" formControlName="password" />
       </div>
 
-      <!-- Role -->
       <div class="input-field">
         <label>Role</label>
         <select formControlName="role">
@@ -47,28 +41,21 @@
         </select>
       </div>
 
-      <!-- Address -->
       <div class="input-field">
         <label>Address</label>
-        <input type="text" formControlName="address" placeholder="Enter address" />
-        <div class="error" *ngIf="address.invalid && (address.touched)">
-          <span *ngIf="address.errors?.['required']">Address is required</span>
-          <span *ngIf="address.errors?.['minlength']">
-            Address must be at least {{address.errors?.['minlength'].requiredLength}} characters
-          </span>
-        </div>
+        <input type="text" formControlName="address" />
       </div>
 
-      <button type="submit" class="register-btn">Register</button>
+      <button type="submit">
+        {{ isEditMode ? 'Update' : 'Register' }}
+      </button>
 
-      <!-- Error -->
       <div *ngIf="registrationError" class="error">
-        Please fix the errors above.
+        Please fix errors
       </div>
 
-      <!-- Success -->
       <div *ngIf="success" class="success-msg">
-        User successfully registered!
+        {{ isEditMode ? 'User updated!' : 'User added!' }}
       </div>
 
     </form>
@@ -81,21 +68,23 @@
           <th>Email</th>
           <th>Role</th>
           <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
+
       <tbody>
-        <tr *ngFor="let user of userList">
+        <tr *ngFor="let user of filteredUsers">
           <td>{{ user.name }}</td>
           <td>{{ user.email }}</td>
           <td>{{ user.role }}</td>
           <td>{{ user.status === 1 ? 'Active' : 'Inactive' }}</td>
+          <td>
+            <button type="button" (click)="editUser(user)">Edit</button>
+            <button type="button" (click)="deleteUser(user.id)">Delete</button>
+          </td>
         </tr>
       </tbody>
     </table>
-
-    <div class="footer-links">
-      Already have an account? <a href="#">Login</a>
-    </div>
 
   </div>
 </div>

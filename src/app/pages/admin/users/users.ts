@@ -1,23 +1,35 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { User } from '../../../models/UsersModel';
+import { UserService } from '../../../service/user.service';
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './users.html',
   styleUrls: ['./users.css']
 })
 export class Users implements OnInit {
 
   userList: User[] = [];
+  filteredUsers: User[] = [];
+
   success = false;
   registrationError = false;
+
+  isEditMode = false;
+  editUserId: number | null = null;
+
+  searchText: string = '';
+
   userForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private userService: UserService // ✅ OOP (Abstraction)
+  ) {
     this.userForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
@@ -28,7 +40,7 @@ export class Users implements OnInit {
   }
 
   ngOnInit(): void {
-    this.loadTableValues();
+    this.loadUsers();
   }
 
   // getters
@@ -38,13 +50,21 @@ export class Users implements OnInit {
   get role() { return this.userForm.get('role')!; }
   get address() { return this.userForm.get('address')!; }
 
-  loadTableValues() {
-    this.userList = [
-      { id: 1, name: 'Test 1', email: 'test1@gmail.com', password: '123456', role: 'Student', status: 1, address: 'Dulag' },
-      { id: 2, name: 'Test 2', email: 'test2@gmail.com', password: '123456', role: 'Student', status: 1, address: 'Dulag' }
-    ];
+  // LOAD USERS FROM SERVICE
+  loadUsers() {
+    this.userList = this.userService.getUsers();
+    this.filteredUsers = [...this.userList];
   }
 
+  // 🔍 SEARCH
+  searchUser() {
+    this.filteredUsers = this.userList.filter(user =>
+      user.name.toLowerCase().includes(this.searchText.toLowerCase()) ||
+      user.email.toLowerCase().includes(this.searchText.toLowerCase())
+    );
+  }
+
+  // ➕ ADD / UPDATE
   registerUser() {
     this.success = false;
     this.registrationError = false;
@@ -55,20 +75,46 @@ export class Users implements OnInit {
       return;
     }
 
-    const user = this.userForm.value;
+    const formData = this.userForm.value;
 
-    this.userList.push({
-      id: this.userList.length + 1,
-      name: user.name,
-      email: user.email,
-      password: user.password,
-      role: user.role,
-      status: 1,
-      address: user.address
-    });
+    if (this.isEditMode && this.editUserId !== null) {
+      const updatedUser: User = {
+        id: this.editUserId,
+        ...formData,
+        status: 1
+      };
+
+      this.userService.updateUser(updatedUser);
+    } else {
+      const newUser: User = {
+        id: this.userList.length + 1,
+        ...formData,
+        status: 1
+      };
+
+      this.userService.addUser(newUser);
+    }
+
+    this.loadUsers();
 
     this.success = true;
+    this.isEditMode = false;
+    this.editUserId = null;
+
     this.userForm.reset({ role: 'Student' });
+  }
+
+  // ✏️ EDIT
+  editUser(user: User) {
+    this.userForm.patchValue(user);
+    this.isEditMode = true;
+    this.editUserId = user.id;
+  }
+
+  // ❌ DELETE
+  deleteUser(id: number) {
+    this.userService.deleteUser(id);
+    this.loadUsers();
   }
 
 }

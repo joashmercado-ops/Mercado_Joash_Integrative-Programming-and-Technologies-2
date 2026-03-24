@@ -12,9 +12,10 @@
   width: 380px;
   color: white;
   font-family: sans-serif;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
+/* INPUTS */
 .input-field {
   margin-bottom: 15px;
 }
@@ -25,15 +26,39 @@
   font-size: 14px;
 }
 
-.input-field input, .input-field select {
+.input-field input,
+.input-field select {
   width: 100%;
   padding: 8px;
   background-color: #d1d1d1;
   border: none;
-  border-radius: 2px;
+  border-radius: 3px;
   box-sizing: border-box;
 }
 
+/* 🔥 FOCUS EFFECT */
+.input-field input:focus,
+.input-field select:focus {
+  outline: none;
+  border: 2px solid #3f51b5;
+}
+
+/* ❌ ERROR STYLE */
+.error {
+  color: #ff4d4d;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* ✅ SUCCESS */
+.success-msg {
+  color: #4caf50;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* BUTTON */
 .register-btn {
   width: 100%;
   padding: 10px;
@@ -42,35 +67,67 @@
   border: none;
   cursor: pointer;
   margin: 10px 0;
+  border-radius: 3px;
 }
 
-.footer-links {
-  text-align: center;
-  font-size: 13px;
-  margin-bottom: 20px;
+.register-btn:hover {
+  background-color: #303f9f;
 }
 
-.footer-links a {
-  color: #4a90e2;
-  text-decoration: none;
+/* SEARCH BAR */
+input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border-radius: 3px;
+  border: none;
 }
 
+/* TABLE */
 .user-table {
   width: 100%;
   border-collapse: collapse;
   border: 1px solid white;
+  margin-top: 15px;
 }
 
-.user-table th, .user-table td {
+.user-table th,
+.user-table td {
   border: 1px solid white;
   padding: 8px;
   text-align: left;
   font-size: 13px;
 }
 
-.success-text {
-  color: #e91e63;
+/* ACTION BUTTONS */
+.user-table button {
+  margin-right: 5px;
+  padding: 5px 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+/* EDIT BUTTON */
+.user-table button:first-child {
+  background-color: #2196f3;
+  color: white;
+}
+
+/* DELETE BUTTON */
+.user-table button:last-child {
+  background-color: #f44336;
+  color: white;
+}
+
+/* FOOTER */
+.footer-links {
   text-align: center;
+  font-size: 13px;
   margin-top: 15px;
-  font-weight: bold;
+}
+
+.footer-links a {
+  color: #4a90e2;
+  text-decoration: none;
 }
